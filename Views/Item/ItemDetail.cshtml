@@ -1,0 +1,35 @@
+﻿@model kingston.Models.Item
+
+@{
+    var Items = new List<string>();
+    Items =[ "Parvez","Dhanush","Bobbie" ];
+
+    int[] arr = { 1,2,3,4};
+
+    int Islogin = 1;
+}
+<p>
+    This Item Name is @Model.Name .
+</p>
+<p>
+    This Item SKU is @Model.SKU .
+</p>
+@foreach(var x in Items)
+{
+    <p>
+        @x
+        @foreach(int num in arr)
+        {
+            <p>
+                @num
+            </p>
+        }
+    </p>
+}
+<p>Update the Item Details here</p>
+
+@************************* tag helper *@
+<form>
+    <input asp-for="Name" />
+    <button type="submit"> Submit</button>
+</form>

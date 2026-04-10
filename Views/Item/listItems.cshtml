@@ -1,0 +1,24 @@
+﻿@model List<kingston.Models.Item>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    var Items = ViewData["Items"] as List<Item>;
+}
+<div class="container">
+    <div class="d-flex border-1">
+        @foreach (var item in Model)
+        {
+            <div>
+                @item.Name
+            </div>
+            <div>
+                @item.SKU
+            </div>
+            <div>
+                <a asp-action="ItemDetail" asp-route-id="@item.Id">View Details</a>
+            </div>
+        }
+    </div>
+    
+</div>
